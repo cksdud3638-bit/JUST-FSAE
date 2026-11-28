@@ -197,7 +197,7 @@ function startApp() {
 
   ['cornerEntry','midBalance','exitTraction','steeringResponse','brakeFeel','understeer','oversteer'].forEach(k => updateRating(k, 5));
 
-  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn) {
     btn.addEventListener('click', function() { switchTab(this.dataset.tab, this); });
   });
 

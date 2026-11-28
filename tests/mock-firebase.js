@@ -8,7 +8,7 @@
   };
   const listeners=[];
   let authCallback=null;
-  const testUser=()=>sessionStorage.getItem('just-test-auth')==='yes'?{uid:'local-team'}:null;
+  const testUser=()=>sessionStorage.getItem('just-test-auth')==='yes'?{uid:'local-team',getIdTokenResult:async()=>({signInProvider:sessionStorage.getItem('just-test-provider')||'password'})}:null;
   const mockAuth={
     setPersistence:async()=>{},
     onAuthStateChanged:fn=>{authCallback=fn;queueMicrotask(()=>fn(testUser()));},
@@ -16,7 +16,7 @@
     signOut:async()=>{sessionStorage.removeItem('just-test-auth');authCallback?.(null);}
   };
   const auth=()=>mockAuth;auth.Auth={Persistence:{SESSION:'session'}};
-  const get=path=>path==='members/local-team'?true:path.split('/').slice(1).reduce((a,k)=>a?.[k],root) ?? null;
+  const get=path=>path==='members/local-team'?sessionStorage.getItem('just-test-member')!=='denied':path.split('/').slice(1).reduce((a,k)=>a?.[k],root) ?? null;
   const snap=value=>({val:()=>JSON.parse(JSON.stringify(value))});
   const notify=()=>listeners.forEach(([path,fn])=>fn(snap(get(path))));
   const persist=()=>{localStorage.setItem(key,JSON.stringify(root));notify();};
