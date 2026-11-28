@@ -191,6 +191,7 @@ test('shared backup supports unified ledger; damper calculations do not write sh
     renderHome() {}, renderPartsBudget() {},
     buildInspection() {}, renderLapTable() {}, renderDriverStats() {}, renderParts() {}, renderTestLogs() {}, renderSetupHistory() {}, populateSetupLinks() {}, calcFuel() {},
   });
+  vm.runInContext(fs.readFileSync('js/firebase-init.js', 'utf8'), context);
   vm.runInContext(fs.readFileSync('js/storage.js', 'utf8'), context);
   vm.runInContext(fs.readFileSync('js/competition-date.js', 'utf8'), context);
   vm.runInContext(fs.readFileSync('js/parts-budget.js', 'utf8'), context);

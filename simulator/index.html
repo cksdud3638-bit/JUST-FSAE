@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JVDS · JUST Vehicle Dynamics Simulator</title>
+  <link rel="icon" href="./assets/just-logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="./ui/style.css">
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script defer src="../js/auth-config.js"></script>
+  <script defer src="../js/firebase-init.js"></script>
+  <script defer src="../js/auth.js?v=jvds1"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <section id="auth-gate" class="auth-gate" aria-labelledby="auth-title">
+    <form id="auth-form" class="card auth-card">
+      <header class="auth-heading">
+        <h1 id="auth-title">JUST</h1>
+        <p class="auth-subtitle">Vehicle Dynamics Simulator</p>
+      </header>
+      <p class="card-title auth-access">Team Access</p>
+      <div class="form-group auth-field">
+        <label for="auth-password">비밀번호</label>
+        <input id="auth-password" class="form-control" type="password" autocomplete="current-password" aria-describedby="auth-status" maxlength="4096" required disabled>
+      </div>
+      <label class="auth-show"><input id="auth-show-password" type="checkbox"> 비밀번호 표시</label>
+      <button id="auth-submit" class="btn btn-primary" type="submit" disabled>로그인</button>
+      <p id="auth-status" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다…</p>
+      <a class="auth-footer" href="../">통합관리시스템으로 돌아가기</a>
+      <noscript>로그인하려면 브라우저의 JavaScript를 켜 주세요.</noscript>
+    </form>
+  </section>
+  <div id="auth-app" hidden inert style="display:none">
+    <div class="shell">
+      <header class="topbar">
+        <button type="button" class="mobile-menu" id="menu-toggle" aria-label="메뉴" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="brand"><img src="./assets/just-logo.png" alt="JUST"><div><strong>JVDS</strong><small>Vehicle Dynamics Simulator</small></div></div>
+        <div class="model-control"><label for="vehicle-select">차량 모델</label><select id="vehicle-select"></select></div>
+        <button type="button" id="auth-logout">로그아웃</button>
+      </header>
+      <aside class="sidebar" id="sidebar">
+        <nav aria-label="차량 해석" id="navigation"></nav>
+        <a class="return" href="../">← 통합관리시스템</a>
+      </aside>
+      <main id="main">
+        <div class="page-head">
+          <div><span id="page-en" class="eyebrow"></span><h1 id="page-title" tabindex="-1"></h1></div>
+          <span id="vehicle-origin" class="tag"></span>
+        </div>
+        <p id="notice" role="status" aria-live="polite" hidden></p>
+        <div id="panel"></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
